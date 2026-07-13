@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KaloPilot Skill 展示</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <h1 data-i18n="sidebarTitle">skill</h1>
+          <p data-i18n="sidebarSubtitle">商业机会探查能力展示</p>
+        </div>
+        <nav id="skill-list" class="skill-list" aria-label="Skill 列表"></nav>
+      </aside>
+
+      <main class="content">
+        <header class="top-nav">
+          <div class="top-left">
+            <span class="logo-mark">K</span>
+            <strong>Kalodata</strong>
+            <span class="open-center" data-i18n="openCenter">Open Center</span>
+          </div>
+          <nav class="top-tabs">
+            <button type="button" class="tab-btn" data-i18n="tabHome">Home</button>
+            <button type="button" class="tab-btn" data-i18n="tabDocs">API Docs</button>
+            <button type="button" class="tab-btn active" data-i18n="tabSkillList">skill列表</button>
+          </nav>
+          <div class="top-right">
+            <button id="lang-toggle" class="lang-btn" type="button">English</button>
+            <span class="points">1234</span>
+            <button type="button" class="top-up" data-i18n="topUp">Top Up</button>
+          </div>
+        </header>
+
+        <header class="content-header">
+          <h2 id="skill-title"></h2>
+          <p id="skill-subtitle"></p>
+        </header>
+
+        <section class="notice" data-i18n="pricingNote">
+          Note: 1 point is approximately equivalent to 0.1 USD, actual settlement follows purchase rules.
+        </section>
+
+        <section class="card">
+          <h3 data-i18n="sectionIntro">功能介绍</h3>
+          <p id="skill-intro"></p>
+        </section>
+
+        <section class="card">
+          <h3 data-i18n="sectionCapability">能力支持范围</h3>
+          <p class="note" data-i18n="capabilityNote">
+            TikTok 支持全部分析能力；Amazon 当前仅支持商品分析能力；Shopee 支持全部分析能力。
+          </p>
+          <div class="table-wrap">
+            <table id="capability-table"></table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3 data-i18n="sectionIntegration">对接方式</h3>
+          <div class="integration">
+            <p id="skill-integration"></p>
+            <div class="token-box">
+              <code id="skill-url"></code>
+              <button id="copy-token" type="button" data-i18n="copyToken">复制 Token</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3 data-i18n="sectionPricing">计费规则</h3>
+          <p id="skill-pricing"></p>
+        </section>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
