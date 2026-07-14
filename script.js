@@ -14,9 +14,13 @@ const i18n = {
       "TikTok 支持全部分析能力；Amazon 当前仅支持商品分析能力；Shopee 支持全部分析能力。",
     sectionIntegration: "对接方式",
     sectionPricing: "计费规则",
-    copyToken: "复制 Token",
+    copyToken: "复制 Key",
     copied: "已复制",
     copyFail: "复制失败",
+    login: "登录",
+    logout: "退出",
+    maskedTokenLoggedOut: "xxxxx",
+    maskedTokenLoggedIn: "xxxxxx",
     unsupported: "暂不支持",
     placeholder: "-",
     capabilityHeaders: ["商品", "店铺", "达人", "视频", "直播", "类目"],
@@ -52,9 +56,13 @@ const i18n = {
       "TikTok supports all capabilities; Amazon currently supports product analysis only; Shopee supports all capabilities.",
     sectionIntegration: "Integration",
     sectionPricing: "Billing Rules",
-    copyToken: "Copy Token",
+    copyToken: "Copy Key",
     copied: "Copied",
     copyFail: "Copy Failed",
+    login: "Log In",
+    logout: "Log Out",
+    maskedTokenLoggedOut: "xxxxx",
+    maskedTokenLoggedIn: "xxxxxx",
     unsupported: "Not Supported",
     placeholder: "-",
     capabilityHeaders: ["Product", "Shop", "Creator", "Video", "Livestream", "Category"],
@@ -80,7 +88,7 @@ const skills = [
   {
     id: "ecommerce-analysis",
     supportMode: "all",
-    token: "ecommerce_analysis_xxx_token"
+    realKey: "sk_live_8f3k2m9x7p4q1w6e5r0t"
   }
 ];
 
@@ -94,9 +102,12 @@ const pricingEl = document.getElementById("skill-pricing");
 const tableEl = document.getElementById("capability-table");
 const copyBtn = document.getElementById("copy-token");
 const langToggleEl = document.getElementById("lang-toggle");
+const loginToggleEl = document.getElementById("login-toggle");
+const loggedInAreaEl = document.getElementById("logged-in-area");
 
 let activeSkillId = skills[0].id;
 let currentLang = "zh";
+let isLoggedIn = false;
 
 function createSidebar() {
   const langPack = i18n[currentLang];
@@ -151,9 +162,10 @@ function render() {
   subtitleEl.textContent = langPack.skillSubtitle;
   introEl.textContent = langPack.skillIntro;
   integrationEl.textContent = langPack.integration;
-  urlEl.textContent = skill.token;
+  urlEl.textContent = isLoggedIn ? langPack.maskedTokenLoggedIn : langPack.maskedTokenLoggedOut;
   pricingEl.textContent = langPack.pricing;
   buildTable(skill);
+  updateTokenCopyState(skill);
 
   document.querySelectorAll(".skill-item").forEach((node) => {
     node.classList.toggle("active", node.dataset.skillId === skill.id);
@@ -169,12 +181,27 @@ function renderStaticText() {
     }
   });
   langToggleEl.textContent = currentLang === "zh" ? "English" : "中文";
+  updateLoginUI();
+}
+
+function updateLoginUI() {
+  const langPack = i18n[currentLang];
+  loggedInAreaEl.hidden = !isLoggedIn;
+  loginToggleEl.textContent = isLoggedIn ? langPack.logout : langPack.login;
+}
+
+function updateTokenCopyState(skill) {
+  copyBtn.disabled = !isLoggedIn;
+  copyBtn.dataset.realKey = skill.realKey;
 }
 
 copyBtn.addEventListener("click", async () => {
+  if (!isLoggedIn) return;
+
   const langPack = i18n[currentLang];
+  const realKey = copyBtn.dataset.realKey;
   try {
-    await navigator.clipboard.writeText(urlEl.textContent || "");
+    await navigator.clipboard.writeText(realKey);
     copyBtn.classList.add("copied");
     copyBtn.textContent = langPack.copied;
     setTimeout(() => {
@@ -187,6 +214,12 @@ copyBtn.addEventListener("click", async () => {
       copyBtn.textContent = i18n[currentLang].copyToken;
     }, 1200);
   }
+});
+
+loginToggleEl.addEventListener("click", () => {
+  isLoggedIn = !isLoggedIn;
+  updateLoginUI();
+  render();
 });
 
 langToggleEl.addEventListener("click", () => {

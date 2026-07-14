@@ -30,8 +30,11 @@
           </nav>
           <div class="top-right">
             <button id="lang-toggle" class="lang-btn" type="button">English</button>
-            <span class="points">1234</span>
-            <button type="button" class="top-up" data-i18n="topUp">Top Up</button>
+            <span id="logged-in-area" class="logged-in-area" hidden>
+              <span class="points">1234</span>
+              <button type="button" class="top-up" data-i18n="topUp">Top Up</button>
+            </span>
+            <button id="login-toggle" class="login-btn" type="button" data-i18n="login">登录</button>
           </div>
         </header>
 
@@ -65,7 +68,7 @@
             <p id="skill-integration"></p>
             <div class="token-box">
               <code id="skill-url"></code>
-              <button id="copy-token" type="button" data-i18n="copyToken">复制 Token</button>
+              <button id="copy-token" type="button" data-i18n="copyToken">复制 Key</button>
             </div>
           </div>
         </section>
