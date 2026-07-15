@@ -1,3 +1,6 @@
+/** 套餐购买 / 商品页地址，按需替换为正式链接 */
+const PACKAGE_PURCHASE_URL = "https://www.kalodata.com/pricing";
+
 const i18n = {
   zh: {
     sidebarTitle: "skill",
@@ -36,9 +39,16 @@ const i18n = {
     skillSubtitle: "支持商品/店铺/达人/视频/直播/类目分析",
     skillIntro:
       "kalopilot 的定位是用于探查商业机会。报告会提供商品、达人、视频等维度的重要信息，例如销量、销售额、增长率和佣金等，但不会展示全部详情。",
-    integration: "Skill 地址为 xxx，可在接入页点击复制 token 后完成对接。",
-    pricing:
-      "Skill 内嵌了大模型做语言识别，按积分消耗计费：复杂问题约 10~15 积分，简单问题约 2~5 积分。也可以直接登录 kalopilot 体验我们的 agent。"
+    integrationSteps: [
+      "注册 Kalodata 账号；",
+      `前往【<a class="inline-link" href="${PACKAGE_PURCHASE_URL}" target="_blank" rel="noopener noreferrer">套餐购买</a>】页面，购买目标国家的数据；`,
+      "安装 skill：skill 地址：xxx，并在下方获取对应密钥。"
+    ],
+    pricingSteps: [
+      "通过该 skill 查询或者分析数据时，首先需要购买对应国家的数据；",
+      "每次对话会基于 token 消耗的数量扣减积分，复杂对话一次约 10~15 积分，简单对话一次约 2~5 积分；",
+      "积分消耗完毕后，可点击顶部【充值】按钮充值积分。"
+    ]
   },
   en: {
     sidebarTitle: "skill",
@@ -78,9 +88,16 @@ const i18n = {
     skillSubtitle: "Covers product/shop/creator/video/livestream/category analytics",
     skillIntro:
       "kalopilot is designed to discover business opportunities. Its reports include key metrics across products, creators and videos, such as sales volume, GMV, growth rate and commission, while not exposing every raw detail.",
-    integration: "Skill endpoint: xxx. Click to copy your token in the integration panel.",
-    pricing:
-      "The skill uses an embedded LLM for language understanding and is billed by points. Complex prompts usually consume 10-15 points, while simple prompts consume around 2-5 points. You can also log in to kalopilot to try our agent directly."
+    integrationSteps: [
+      "Register a Kalodata account.",
+      `Go to the [<a class="inline-link" href="${PACKAGE_PURCHASE_URL}" target="_blank" rel="noopener noreferrer">Package Purchase</a>] page and buy data for your target country.`,
+      "Install the skill at xxx and retrieve the corresponding key below."
+    ],
+    pricingSteps: [
+      "To query or analyze data with this skill, you first need to purchase data for the corresponding country.",
+      "Each conversation deducts points based on token usage. Complex conversations usually cost about 10–15 points, while simple ones cost about 2–5 points.",
+      "When points run out, click the [Top Up] button at the top to recharge."
+    ]
   }
 };
 
@@ -161,9 +178,9 @@ function render() {
   titleEl.textContent = langPack.skillName;
   subtitleEl.textContent = langPack.skillSubtitle;
   introEl.textContent = langPack.skillIntro;
-  integrationEl.textContent = langPack.integration;
+  integrationEl.innerHTML = langPack.integrationSteps.map((step) => `<li>${step}</li>`).join("");
   urlEl.textContent = isLoggedIn ? langPack.maskedTokenLoggedIn : langPack.maskedTokenLoggedOut;
-  pricingEl.textContent = langPack.pricing;
+  pricingEl.innerHTML = langPack.pricingSteps.map((step) => `<li>${step}</li>`).join("");
   buildTable(skill);
   updateTokenCopyState(skill);
 

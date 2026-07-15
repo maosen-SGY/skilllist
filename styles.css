@@ -235,6 +235,30 @@ td.unsupported {
   gap: 12px;
 }
 
+.integration-steps,
+.pricing-steps {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  line-height: 1.6;
+}
+
+.integration-steps li,
+.pricing-steps li {
+  color: var(--text);
+}
+
+.inline-link {
+  color: var(--brand);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.inline-link:hover {
+  text-decoration: underline;
+}
+
 .token-box {
   display: flex;
   flex-wrap: wrap;
@@ -263,6 +287,33 @@ button {
 button.copied {
   background: var(--success);
   border-color: var(--success);
+}
+
+.login-btn {
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.logged-in-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#copy-token:disabled {
+  border-color: #d0d5dd;
+  background: #e4e7ec;
+  color: #98a2b3;
+  cursor: not-allowed;
+}
+
+#copy-token:not(:disabled):hover {
+  background: #1f6fcc;
+  border-color: #1f6fcc;
 }
 
 @media (max-width: 960px) {
